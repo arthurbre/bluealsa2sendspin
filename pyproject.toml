@@ -7,11 +7,7 @@ license = "Apache-2.0"
 requires-python = ">=3.12"
 authors = [{ name = "arthurbre" }]
 dependencies = [
-    # Narrow upper bound: bluealsa2sendspin reaches into SendspinClient's private
-    # ``_admitted_connection`` to call ``send_source_signal()``, which 11.x has no
-    # public wrapper for (bridge.py's ``_get_signal_connection`` guards this
-    # defensively). Widen once aiosendspin exposes that publicly.
-    "aiosendspin[source]>=11.0,<12",
+    "aiosendspin[source]>=12.1.1,<13",
     "dbus-fast>=2.0",
 ]
 
@@ -33,7 +29,7 @@ test = [
     # [server] pulls in what's needed to run a real SendspinServer in-process,
     # so tests/test_integration.py exercises the client against real protocol
     # code instead of a hand-rolled fake.
-    "aiosendspin[server]>=11.0,<12",
+    "aiosendspin[server]>=12.1.1,<13",
 ]
 
 [build-system]

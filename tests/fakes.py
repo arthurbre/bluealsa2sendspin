@@ -11,7 +11,7 @@ from typing import Literal
 
 from aiosendspin.models.core import ServerCommandPayload
 from aiosendspin.models.player import SupportedAudioFormat
-from aiosendspin.models.source import SourceCommandServerPayload
+from aiosendspin.models.source import SourceCommandPayload
 from aiosendspin.models.types import SignalState
 
 from bluealsa2sendspin.bluealsa import PcmInfo
@@ -130,9 +130,7 @@ class FakeSendspinSource:
 
     def simulate_server_command(self, command: Literal["start", "stop"]) -> None:
         assert self._command_listener is not None, "SourceBridge.start() was never called"
-        self._command_listener(
-            ServerCommandPayload(source=SourceCommandServerPayload(command=command))
-        )
+        self._command_listener(ServerCommandPayload(source=SourceCommandPayload(command=command)))
 
     def simulate_disconnect(self) -> None:
         assert self._disconnect_listener is not None, "SourceBridge.start() was never called"
