@@ -7,7 +7,7 @@ license = "Apache-2.0"
 requires-python = ">=3.12"
 authors = [{ name = "arthurbre" }]
 dependencies = [
-    "aiosendspin[source]>=12.1.1,<13",
+    "aiosendspin[source]>=13.1.0,<14",
     "dbus-fast>=2.0",
 ]
 
@@ -29,7 +29,7 @@ test = [
     # [server] pulls in what's needed to run a real SendspinServer in-process,
     # so tests/test_integration.py exercises the client against real protocol
     # code instead of a hand-rolled fake.
-    "aiosendspin[server]>=12.1.1,<13",
+    "aiosendspin[server]>=13.1.0,<14",
 ]
 
 [build-system]
